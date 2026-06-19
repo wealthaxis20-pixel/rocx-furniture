@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROCXS FURNITURE — Crafting Timeless Living Spaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --black:   #0A0A0A;
+  --deep:    #141414;
+  --charcoal:#1E1E1E;
+  --ivory:   #F5F0E8;
+  --beige:   #C8B99A;
+  --gold:    #B8975A;
+  --gold-lt: #D4AF6E;
+  --white:   #FAFAF8;
+  --glass:   rgba(20,20,20,0.72);
+  --radius:  4px;
+  --nav-h:   76px;
+  --ease:    cubic-bezier(0.25,0.1,0.25,1);
+  --spring:  cubic-bezier(0.34,1.56,0.64,1);
+
+  --bg:      var(--black);
+  --fg:      var(--ivory);
+  --surface: var(--deep);
+  --muted:   #6B6560;
+}
+[data-theme="light"] {
+  --bg:      var(--ivory);
+  --fg:      #1A1208;
+  --surface: #EDE8DF;
+  --glass:   rgba(245,240,232,0.80);
+  --muted:   #8A7E72;
+}
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:background .4s var(--ease), color .4s var(--ease);
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{border:none;background:none;cursor:pointer;font-family:inherit;color:inherit}
+ul{list-style:none}
+
+/* ─────────────────────────────────────────
+   LOADER
+───────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;
+  background:var(--black);
+  z-index:9999;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:24px;
+  transition:opacity .8s var(--ease), visibility .8s;
+}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{
+  display:flex;gap:0;overflow:hidden;
+}
+.loader-logo span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,6vw,72px);
+  font-weight:300;
+  letter-spacing:0.25em;
+  color:var(--ivory);
+  opacity:0;
+  transform:translateY(40px);
+  display:inline-block;
+  transition:opacity .5s var(--ease), transform .5s var(--ease);
+}
+.loader-sub{
+  font-size:11px;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--gold);opacity:0;
+  transition:opacity .6s var(--ease) .8s;
+}
+.loader-bar{
+  width:120px;height:1px;
+  background:var(--charcoal);
+  position:relative;margin-top:8px;
+}
+.loader-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--gold),var(--gold-lt));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.4s var(--ease) .2s;
+}
+.loader-bar.go::after{transform:scaleX(1)}
+.loader-sub.visible{opacity:1}
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);
+  z-index:100;
+  display:flex;align-items:center;
+  padding:0 clamp(24px,5vw,80px);
+  transition:background .4s var(--ease), backdrop-filter .4s;
+}
+nav.scrolled{
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid rgba(184,151,90,0.15);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;letter-spacing:0.2em;
+  color:var(--fg);
+  flex:1;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{
+  display:flex;gap:40px;align-items:center;
+}
+.nav-links a{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--fg);opacity:.7;
+  position:relative;transition:opacity .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--gold);transition:width .3s var(--ease);
+}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:20px;margin-left:40px}
+.theme-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--charcoal);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,transform .3s var(--spring);
+  font-size:16px;
+}
+.theme-btn:hover{background:var(--gold);transform:scale(1.1)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--fg);transition:all .3s}
+
+/* mobile nav */
+.mobile-nav{
+  position:fixed;inset:0;background:var(--black);
+  z-index:99;transform:translateX(100%);
+  transition:transform .5s var(--ease);
+  display:flex;align-items:center;justify-content:center;
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav ul{display:flex;flex-direction:column;gap:32px;text-align:center}
+.mobile-nav a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,6vw,48px);font-weight:300;letter-spacing:0.1em;
+  opacity:.8;transition:opacity .3s,color .3s;
+}
+.mobile-nav a:hover{opacity:1;color:var(--gold)}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+#hero{
+  height:100vh;min-height:600px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(10,10,10,.85) 0%,rgba(20,15,8,.6) 60%,rgba(10,10,10,.9) 100%),
+    url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1920&q=80') center/cover no-repeat;
+  transform:scale(1.05);
+  transition:transform 8s var(--ease);
+}
+#hero.in-view .hero-bg{transform:scale(1)}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  padding:0 24px;
+  max-width:900px;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:0.45em;text-transform:uppercase;
+  color:var(--gold);opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s var(--ease) .3s, transform .7s var(--ease) .3s;
+  margin-bottom:28px;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,7vw,96px);
+  font-weight:300;line-height:1.05;
+  letter-spacing:0.02em;
+  color:var(--ivory);
+  opacity:0;transform:translateY(30px);
+  transition:opacity .9s var(--ease) .55s, transform .9s var(--ease) .55s;
+  margin-bottom:24px;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:clamp(14px,1.6vw,17px);font-weight:300;letter-spacing:0.08em;
+  color:rgba(245,240,232,.65);
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s var(--ease) .85s, transform .7s var(--ease) .85s;
+  max-width:520px;margin:0 auto 48px;
+}
+.hero-ctas{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .7s var(--ease) 1.05s, transform .7s var(--ease) 1.05s;
+}
+#hero.animated .hero-eyebrow,
+#hero.animated .hero-title,
+#hero.animated .hero-sub,
+#hero.animated .hero-ctas{opacity:1;transform:translateY(0)}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;
+  background:var(--gold);
+  color:var(--black);
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:500;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--spring), box-shadow .3s;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold-lt);
+  transform:translateX(-100%);transition:transform .4s var(--ease);
+}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 40px rgba(184,151,90,.35);
+}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span{position:relative;z-index:1}
+
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 40px;
+  border:1px solid rgba(245,240,232,.3);
+  color:var(--ivory);
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;font-weight:400;
+  position:relative;overflow:hidden;
+  transition:transform .3s var(--spring), border-color .3s, color .3s;
+}
+.btn-outline::before{
+  content:'';position:absolute;inset:0;
+  background:var(--ivory);
+  transform:translateY(100%);transition:transform .4s var(--ease);
+}
+.btn-outline:hover{
+  transform:translateY(-2px);
+  border-color:var(--ivory);
+  color:var(--black);
+}
+.btn-outline:hover::before{transform:translateY(0)}
+.btn-outline span{position:relative;z-index:1}
+
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;animation:fadeUp .6s var(--ease) 1.8s forwards;
+}
+.scroll-hint span{font-size:9px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);opacity:.7}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(0.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fadeUp{to{opacity:1}}
+
+/* ─────────────────────────────────────────
+   SECTIONS COMMON
+───────────────────────────────────────── */
+.section{padding:clamp(80px,10vw,140px) clamp(24px,5vw,80px)}
+.section-label{
+  font-size:9px;letter-spacing:0.45em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+  display:flex;align-items:center;gap:14px;
+}
+.section-label::before{content:'';width:32px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,4.5vw,60px);
+  font-weight:300;line-height:1.1;
+  letter-spacing:0.02em;
+  max-width:640px;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* reveal animation */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.15s}
+.reveal-delay-2{transition-delay:.3s}
+.reveal-delay-3{transition-delay:.45s}
+.reveal-delay-4{transition-delay:.6s}
+
+/* ─────────────────────────────────────────
+   MARQUEE STRIP
+───────────────────────────────────────── */
+.marquee-strip{
+  border-top:1px solid rgba(184,151,90,.2);
+  border-bottom:1px solid rgba(184,151,90,.2);
+  padding:18px 0;overflow:hidden;
+  background:var(--surface);
+}
+.marquee-track{
+  display:flex;gap:60px;width:max-content;
+  animation:marquee 22s linear infinite;
+}
+.marquee-track span{
+  font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
+  display:flex;align-items:center;gap:60px;
+}
+.marquee-track span::after{content:'◆';color:var(--gold);font-size:8px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─────────────────────────────────────────
+   COLLECTIONS / PRODUCTS
+───────────────────────────────────────── */
+#collections{background:var(--bg)}
+.collections-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:2px;
+  margin-top:60px;
+}
+.collection-card{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;
+  cursor:pointer;
+}
+.collection-card img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease),filter .8s;
+  filter:brightness(.7);
+}
+.collection-card:hover img{transform:scale(1.06);filter:brightness(.5)}
+.collection-card-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:32px 28px;
+  background:linear-gradient(to top,rgba(10,10,10,.9),transparent);
+  transform:translateY(10px);
+  transition:transform .4s var(--ease);
+}
+.collection-card:hover .collection-card-info{transform:translateY(0)}
+.collection-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:300;letter-spacing:0.05em;color:var(--ivory);
+}
+.collection-sub{
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-top:4px;
+  opacity:0;transition:opacity .4s var(--ease) .1s;
+}
+.collection-card:hover .collection-sub{opacity:1}
+.collection-arrow{
+  position:absolute;top:28px;right:28px;
+  width:44px;height:44px;border:1px solid rgba(245,240,232,.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--ivory);
+  transform:translate(10px,-10px);opacity:0;
+  transition:opacity .4s, transform .4s var(--spring), background .3s;
+}
+.collection-card:hover .collection-arrow{opacity:1;transform:translate(0,0)}
+.collection-card:hover .collection-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+
+/* Product Cards */
+.products-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;margin-bottom:60px;
+}
+.filter-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.filter-tab{
+  padding:9px 22px;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  border:1px solid var(--charcoal);
+  color:var(--muted);
+  transition:all .3s;border-radius:var(--radius);
+}
+.filter-tab.active,.filter-tab:hover{
+  border-color:var(--gold);color:var(--gold);background:rgba(184,151,90,.08);
+}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;
+}
+.product-card{
+  background:var(--surface);
+  position:relative;overflow:hidden;
+  transition:transform .4s var(--spring), box-shadow .4s;
+  cursor:pointer;
+}
+.product-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.product-img{
+  aspect-ratio:4/3;overflow:hidden;position:relative;
+}
+.product-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.product-card:hover .product-img img{transform:scale(1.07)}
+.product-badge{
+  position:absolute;top:16px;left:16px;
+  padding:5px 14px;
+  background:var(--gold);
+  font-size:9px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--black);font-weight:500;
+}
+.product-info{padding:24px}
+.product-category{
+  font-size:9px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.product-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;letter-spacing:0.03em;
+  line-height:1.2;margin-bottom:4px;
+}
+.product-desc{
+  font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:20px;
+}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;color:var(--gold);
+}
+.product-price small{font-size:12px;font-family:'Jost',sans-serif;font-weight:300;color:var(--muted);display:block;margin-bottom:2px}
+.view-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 20px;
+  border:1px solid var(--gold);
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);
+  transition:all .3s var(--ease);overflow:hidden;position:relative;
+}
+.view-btn::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);
+  transform:translateX(-100%);transition:transform .35s var(--ease);
+}
+.view-btn span,.view-btn svg{position:relative;z-index:1;transition:color .3s}
+.view-btn:hover{color:var(--black)}
+.view-btn:hover::before{transform:translateX(0)}
+.view-btn svg{width:12px;height:12px;transition:transform .3s}
+.view-btn:hover svg{transform:translateX(3px)}
+
+/* ─────────────────────────────────────────
+   ABOUT
+───────────────────────────────────────── */
+#about{
+  background:var(--surface);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;align-items:stretch;
+}
+.about-img{
+  position:relative;overflow:hidden;min-height:500px;
+}
+.about-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.85);
+  transition:transform 8s var(--ease);
+}
+.about-img:hover img{transform:scale(1.03)}
+.about-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(184,151,90,.15),transparent);
+}
+.about-content{
+  padding:clamp(60px,8vw,120px) clamp(40px,6vw,100px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-stat-row{
+  display:flex;gap:48px;margin-top:48px;flex-wrap:wrap;
+}
+.about-stat{}
+.about-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:300;
+  color:var(--gold);line-height:1;
+}
+.about-stat-label{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--muted);margin-top:4px;
+}
+.about-body{
+  font-size:15px;color:var(--muted);line-height:1.75;
+  margin-top:24px;max-width:480px;
+}
+.about-gold-line{
+  width:48px;height:1px;background:var(--gold);
+  margin:32px 0;
+}
+
+/* ─────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────── */
+#testimonials{background:var(--bg);text-align:center}
+.testimonials-container{
+  position:relative;overflow:hidden;
+  margin-top:60px;
+}
+.testimonials-track{
+  display:flex;transition:transform .7s var(--ease);
+}
+.testimonial{
+  min-width:100%;padding:0 clamp(24px,10vw,180px);
+}
+.testimonial-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,2.8vw,34px);
+  font-weight:300;font-style:italic;
+  line-height:1.5;
+  color:var(--fg);
+  margin-bottom:40px;
+  position:relative;
+}
+.testimonial-quote::before{
+  content:'"';
+  font-size:120px;line-height:0;
+  color:var(--gold);opacity:.2;
+  position:absolute;top:30px;left:-20px;
+  font-family:'Cormorant Garamond',serif;
+}
+.testimonial-author{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.testimonial-avatar{
+  width:56px;height:56px;border-radius:50%;
+  border:2px solid var(--gold);
+  object-fit:cover;
+}
+.testimonial-name{
+  font-size:13px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--fg);
+}
+.testimonial-role{
+  font-size:11px;color:var(--gold);letter-spacing:0.15em;
+}
+.testimonial-stars{
+  display:flex;gap:3px;margin-bottom:12px;
+  justify-content:center;
+}
+.testimonial-stars span{color:var(--gold);font-size:14px}
+.testimonial-nav{
+  display:flex;gap:12px;justify-content:center;margin-top:48px;
+}
+.t-dot{
+  width:28px;height:2px;
+  background:var(--charcoal);
+  cursor:pointer;transition:all .3s;
+}
+.t-dot.active{background:var(--gold);width:48px}
+.t-arrows{display:flex;gap:12px;margin-top:24px;justify-content:center}
+.t-arrow{
+  width:44px;height:44px;
+  border:1px solid rgba(184,151,90,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--gold);
+  cursor:pointer;transition:all .3s;
+}
+.t-arrow:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+
+/* ─────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────── */
+#contact{
+  background:var(--surface);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.contact-visual{
+  background:
+    linear-gradient(135deg,rgba(10,10,10,.8),rgba(20,15,8,.9)),
+    url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80') center/cover;
+  display:flex;align-items:center;justify-content:center;
+  min-height:500px;
+  position:relative;overflow:hidden;
+}
+.contact-visual-content{
+  text-align:center;padding:60px 40px;
+}
+.contact-visual h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);
+  font-weight:300;letter-spacing:0.05em;
+  color:var(--ivory);margin-bottom:16px;
+}
+.contact-visual p{
+  font-size:14px;color:rgba(245,240,232,.6);
+  max-width:340px;margin:0 auto 40px;letter-spacing:0.05em;
+}
+.contact-form-side{
+  padding:clamp(60px,8vw,100px) clamp(40px,6vw,80px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-info-item{
+  display:flex;align-items:center;gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(184,151,90,.1);
+}
+.contact-icon{
+  width:44px;height:44px;min-width:44px;
+  border:1px solid rgba(184,151,90,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--gold);
+}
+.contact-info-text strong{
+  display:block;font-size:10px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+}
+.contact-info-text a{
+  font-size:15px;color:var(--fg);transition:color .3s;
+}
+.contact-info-text a:hover{color:var(--gold)}
+.contact-form{margin-top:40px}
+.form-group{margin-bottom:20px}
+.form-input{
+  width:100%;padding:14px 0;
+  background:transparent;
+  border:none;border-bottom:1px solid rgba(184,151,90,.2);
+  color:var(--fg);font-family:'Jost',sans-serif;font-size:14px;
+  outline:none;transition:border-color .3s;letter-spacing:0.05em;
+}
+.form-input::placeholder{color:var(--muted);font-weight:300}
+.form-input:focus{border-color:var(--gold)}
+textarea.form-input{resize:vertical;min-height:80px}
+.form-label{
+  font-size:9px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;display:block;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{
+  background:var(--black);
+  padding:80px clamp(24px,5vw,80px) 40px;
+  border-top:1px solid rgba(184,151,90,.15);
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:60px;margin-bottom:60px;
+}
+.footer-brand p{
+  font-size:13px;color:var(--muted);line-height:1.7;
+  max-width:280px;margin-top:16px;
+}
+.footer-col h4{
+  font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:20px;
+}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col li a{
+  font-size:14px;color:var(--muted);
+  transition:color .3s;letter-spacing:0.05em;
+}
+.footer-col li a:hover{color:var(--gold)}
+.socials{display:flex;gap:12px;margin-top:24px}
+.social-link{
+  width:40px;height:40px;
+  border:1px solid rgba(184,151,90,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--muted);
+  transition:all .3s var(--spring);
+}
+.social-link:hover{
+  border-color:var(--gold);color:var(--gold);
+  transform:translateY(-3px);
+}
+.footer-bottom{
+  border-top:1px solid rgba(184,151,90,.1);
+  padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-bottom p{font-size:12px;color:var(--muted);letter-spacing:0.05em}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;letter-spacing:0.2em;color:var(--fg);
+}
+.footer-logo span{color:var(--gold)}
+
+/* ─────────────────────────────────────────
+   FLOATING WHATSAPP
+───────────────────────────────────────── */
+.whatsapp-float{
+  position:fixed;bottom:36px;right:36px;
+  z-index:90;
+  width:58px;height:58px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;color:#fff;
+  box-shadow:0 8px 30px rgba(37,211,102,.4);
+  transition:transform .3s var(--spring), box-shadow .3s;
+  animation:bounce 2.5s ease-in-out 3s infinite;
+}
+.whatsapp-float:hover{
+  transform:scale(1.12);
+  box-shadow:0 12px 40px rgba(37,211,102,.55);
+  animation:none;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.whatsapp-tooltip{
+  position:absolute;right:70px;
+  background:var(--black);
+  color:var(--ivory);
+  font-size:12px;letter-spacing:0.1em;
+  padding:8px 14px;white-space:nowrap;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  border-left:2px solid #25D366;
+}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1}
+
+/* ─────────────────────────────────────────
+   GOLD DIVIDER
+───────────────────────────────────────── */
+.gold-divider{
+  width:64px;height:1px;background:var(--gold);
+  margin:20px 0 32px;
+}
+
+/* ─────────────────────────────────────────
+   FEATURE ROW
+───────────────────────────────────────── */
+.features-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:rgba(184,151,90,.1);
+  margin-top:80px;
+}
+.feature-item{
+  background:var(--bg);
+  padding:44px 36px;
+  transition:background .3s;
+}
+.feature-item:hover{background:var(--surface)}
+.feature-icon{font-size:32px;margin-bottom:20px}
+.feature-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:400;letter-spacing:0.03em;
+  margin-bottom:10px;
+}
+.feature-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media(max-width:1024px){
+  #about,#contact{grid-template-columns:1fr}
+  .about-img{min-height:380px}
+  .contact-visual{min-height:340px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .collections-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .about-stat-row{gap:32px}
+  .about-content{padding:60px 32px}
+  .contact-form-side{padding:60px 32px}
+  .footer-top{gap:32px}
+}
+@media(max-width:480px){
+  .collections-grid{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-primary,.btn-outline{width:100%;max-width:280px;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOADER ──────────────────────────── -->
+<div id="loader">
+  <div class="loader-logo" id="loaderLetters">
+    <span>R</span><span>O</span><span>C</span><span>X</span><span>S</span>
+  </div>
+  <div class="loader-sub" id="loaderSub">FURNITURE</div>
+  <div class="loader-bar" id="loaderBar"></div>
+</div>
+
+<!-- ── NAV ─────────────────────────────── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">ROCXS <span>·</span> FURNITURE</a>
+  <div class="nav-links">
+    <a href="#collections">Collections</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-btn" id="themeToggle" title="Toggle theme">☾</button>
+  </div>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#collections" class="mob-link">Collections</a></li>
+    <li><a href="#products" class="mob-link">Products</a></li>
+    <li><a href="#about" class="mob-link">About</a></li>
+    <li><a href="#testimonials" class="mob-link">Reviews</a></li>
+    <li><a href="#contact" class="mob-link">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ── HERO ────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Est. 2019 · Milan Inspired · Kampala Crafted</p>
+    <h1 class="hero-title">Crafting <em>Timeless</em><br>Living Spaces</h1>
+    <p class="hero-sub">Where Italian elegance meets contemporary craft — furniture that defines the way you live.</p>
+    <div class="hero-ctas">
+      <a href="#collections" class="btn-primary"><span>Explore Collections</span></a>
+      <a href="#contact" class="btn-outline"><span>Book a Consultation</span></a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ──────────────────────────── -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Premium Sofas</span>
+    <span>Luxury Dining</span>
+    <span>Bedroom Collections</span>
+    <span>Office Furniture</span>
+    <span>Outdoor Living</span>
+    <span>Custom Orders</span>
+    <span>Italian Design</span>
+    <span>Handcrafted Quality</span>
+    <span>Premium Sofas</span>
+    <span>Luxury Dining</span>
+    <span>Bedroom Collections</span>
+    <span>Office Furniture</span>
+    <span>Outdoor Living</span>
+    <span>Custom Orders</span>
+    <span>Italian Design</span>
+    <span>Handcrafted Quality</span>
+  </div>
+</div>
+
+<!-- ── COLLECTIONS ──────────────────────── -->
+<section id="collections" class="section">
+  <div class="section-label reveal">Collections</div>
+  <h2 class="section-title reveal reveal-delay-1">Five worlds of<br><em>curated elegance</em></h2>
+  <div class="collections-grid reveal reveal-delay-2">
+
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Sofas" loading="lazy">
+      <div class="collection-card-info">
+        <div class="collection-name">Sofas</div>
+        <div class="collection-sub">From UGX 2,800,000</div>
+      </div>
+      <div class="collection-arrow">→</div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&q=80" alt="Dining Sets" loading="lazy">
+      <div class="collection-card-info">
+        <div class="collection-name">Dining Sets</div>
+        <div class="collection-sub">From UGX 3,500,000</div>
+      </div>
+      <div class="collection-arrow">→</div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=800&q=80" alt="Bedroom" loading="lazy">
+      <div class="collection-card-info">
+        <div class="collection-name">Bedroom</div>
+        <div class="collection-sub">From UGX 4,200,000</div>
+      </div>
+      <div class="collection-arrow">→</div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80" alt="Office" loading="lazy">
+      <div class="collection-card-info">
+        <div class="collection-name">Office</div>
+        <div class="collection-sub">From UGX 1,900,000</div>
+      </div>
+      <div class="collection-arrow">→</div>
+    </div>
+
+    <div class="collection-card">
+      <img src="https://images.unsplash.com/photo-1600210491892-03d54079fd25?w=800&q=80" alt="Outdoor" loading="lazy">
+      <div class="collection-card-info">
+        <div class="collection-name">Outdoor</div>
+        <div class="collection-sub">From UGX 1,500,000</div>
+      </div>
+      <div class="collection-arrow">→</div>
+    </div>
+
+  </div>
+
+  <!-- Feature Row -->
+  <div class="features-row reveal reveal-delay-3">
+    <div class="feature-item">
+      <div class="feature-icon">🪵</div>
+      <div class="feature-title">Solid Hardwood</div>
+      <div class="feature-desc">Every piece built from sustainably sourced, premium hardwood for decades of elegance.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">Custom Finishes</div>
+      <div class="feature-desc">Over 80 fabric and finish options — your vision, precisely realized.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">White Glove Delivery</div>
+      <div class="feature-desc">Professional delivery and setup across Kampala and greater Uganda.</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">5-Year Warranty</div>
+      <div class="feature-desc">Every ROCXS piece is backed by our comprehensive craftsmanship guarantee.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ──────────────────────────── -->
+<section id="products" class="section" style="background:var(--surface);padding-top:0">
+  <div class="products-header">
+    <div>
+      <div class="section-label reveal">Featured Pieces</div>
+      <h2 class="section-title reveal reveal-delay-1">Signature<br><em>works of art</em></h2>
+    </div>
+    <div class="filter-tabs reveal reveal-delay-2">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="sofa">Sofas</button>
+      <button class="filter-tab" data-filter="dining">Dining</button>
+      <button class="filter-tab" data-filter="bedroom">Bedroom</button>
+      <button class="filter-tab" data-filter="office">Office</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card reveal" data-cat="sofa">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Velato Sectional" loading="lazy">
+        <div class="product-badge">New Arrival</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sofas</div>
+        <div class="product-name">Velato Sectional</div>
+        <div class="product-desc">Italian velvet upholstery, solid walnut legs. Seats up to 6.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 5,800,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="dining">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&q=80" alt="Carrara Dining Table" loading="lazy">
+        <div class="product-badge">Bestseller</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Dining</div>
+        <div class="product-name">Carrara Dining Set</div>
+        <div class="product-desc">Marble-top table with handstitched leather chairs — a centerpiece for every meal.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 7,200,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" data-cat="bedroom">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=600&q=80" alt="Sereno Bed Frame" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Bedroom</div>
+        <div class="product-name">Sereno Bed Frame</div>
+        <div class="product-desc">Upholstered headboard in premium linen. Available in King and Queen.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 4,500,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-3" data-cat="office">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Executivo Desk" loading="lazy">
+        <div class="product-badge">Executive</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Office</div>
+        <div class="product-name">Executivo Desk</div>
+        <div class="product-desc">Hand-polished ebony veneer with integrated cable management and brass hardware.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 3,800,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal" data-cat="sofa">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Nuvola Lounge Chair" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Sofas</div>
+        <div class="product-name">Nuvola Lounge Chair</div>
+        <div class="product-desc">Cloud-like comfort in brushed cashmere. A reading companion for life.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 2,100,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" data-cat="outdoor">
+      <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1600210491892-03d54079fd25?w=600&q=80" alt="Soleil Outdoor Set" loading="lazy">
+        <div class="product-badge">Outdoor</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Outdoor</div>
+        <div class="product-name">Soleil Terrace Set</div>
+        <div class="product-desc">Weather-resistant teak and tempered glass — luxury for open skies.</div>
+        <div class="product-footer">
+          <div class="product-price"><small>Starting from</small>UGX 3,200,000</div>
+          <a href="#contact" class="view-btn"><span>View</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h10M6 1l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────── -->
+<section id="about">
+  <div class="about-img reveal">
+    <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200&q=80" alt="ROCXS Workshop" loading="lazy">
+    <div class="about-img-overlay"></div>
+  </div>
+  <div class="about-content">
+    <div class="section-label reveal">Our Story</div>
+    <h2 class="section-title reveal reveal-delay-1">More than furniture.<br><em>A way of living.</em></h2>
+    <div class="gold-divider reveal reveal-delay-2"></div>
+    <p class="about-body reveal reveal-delay-2">
+      ROCXS FURNITURE was born from a singular conviction — that every home deserves the quality, comfort, and quiet confidence of truly exceptional furniture. Founded in Kampala, we draw inspiration from the great Italian ateliers while grounding every piece in the realities and rhythms of East African life.
+    </p>
+    <p class="about-body reveal reveal-delay-2" style="margin-top:16px">
+      Our craftsmen combine time-honoured joinery with modern precision, selecting only the finest hardwoods, textiles, and finishes. The result: furniture that doesn't merely furnish a room — it defines it.
+    </p>
+    <div class="about-stat-row">
+      <div class="about-stat reveal reveal-delay-2">
+        <div class="about-stat-num">500+</div>
+        <div class="about-stat-label">Homes Furnished</div>
+      </div>
+      <div class="about-stat reveal reveal-delay-3">
+        <div class="about-stat-num">12+</div>
+        <div class="about-stat-label">Years of Craft</div>
+      </div>
+      <div class="about-stat reveal reveal-delay-4">
+        <div class="about-stat-num">80+</div>
+        <div class="about-stat-label">Custom Finishes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────── -->
+<section id="testimonials" class="section">
+  <div class="section-label reveal" style="justify-content:center">Client Stories</div>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;margin:0 auto">Words from those<br>who <em>live with ROCXS</em></h2>
+
+  <div class="testimonials-container reveal reveal-delay-2">
+    <div class="testimonials-track" id="testimonialsTrack">
+
+      <div class="testimonial">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">The Velato sectional transformed our living room completely. The quality is extraordinary — guests always ask where we got it. ROCXS doesn't just sell furniture, they deliver confidence.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Sarah M.">
+          <div class="testimonial-name">Sarah Mukasa</div>
+          <div class="testimonial-role">Interior Designer, Kampala</div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">I've purchased furniture from Europe and Dubai. ROCXS rivals them all — at a fraction of the import cost. The Executivo desk is the most beautiful piece in my office by far.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="David K.">
+          <div class="testimonial-name">David Kagawa</div>
+          <div class="testimonial-role">CEO, Kigali</div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">From consultation to white glove delivery, the ROCXS experience is seamless. Our Carrara dining set is the heart of our home. Every dinner feels like a special occasion now.</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Amina N.">
+          <div class="testimonial-name">Amina Nakato</div>
+          <div class="testimonial-role">Architect, Entebbe</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="t-arrows">
+      <button class="t-arrow" id="tPrev">←</button>
+      <button class="t-arrow" id="tNext">→</button>
+    </div>
+    <div class="testimonial-nav" id="testimonialDots">
+      <div class="t-dot active"></div>
+      <div class="t-dot"></div>
+      <div class="t-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────── -->
+<section id="contact">
+  <div class="contact-visual">
+    <div class="contact-visual-content">
+      <div class="section-label" style="justify-content:center;color:var(--gold)">Get in Touch</div>
+      <h2>Begin your<br><em style="color:var(--gold)">story</em> with us.</h2>
+      <p>Contact us today for premium furniture solutions tailored to your space and vision.</p>
+      <a href="https://wa.me/256743403918" class="btn-primary" target="_blank" rel="noopener"><span>WhatsApp Us Now</span></a>
+    </div>
+  </div>
+
+  <div class="contact-form-side">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="section-title reveal reveal-delay-1" style="font-size:clamp(28px,3vw,42px)">We'd love to<br><em>hear from you</em></h2>
+
+    <div style="margin-top:36px">
+      <div class="contact-info-item reveal reveal-delay-1">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info-text">
+          <strong>Call Us</strong>
+          <a href="tel:+256743403918">+256 743 403 918</a>
+        </div>
+      </div>
+      <div class="contact-info-item reveal reveal-delay-2">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info-text">
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/256743403918" target="_blank" rel="noopener">+256 743 403 918</a>
+        </div>
+      </div>
+      <div class="contact-info-item reveal reveal-delay-3">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info-text">
+          <strong>Showroom</strong>
+          <a href="#">Kampala, Uganda</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Sarah Mukasa">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input type="tel" class="form-input" placeholder="+256 ...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <input type="text" class="form-input" placeholder="e.g. Sofas, Dining Set, Custom Order">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell us about your space and vision..."></textarea>
+      </div>
+      <button class="btn-primary" style="margin-top:8px" onclick="sendWhatsApp()"><span>Send via WhatsApp</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">ROCXS <span>·</span> FURNITURE</div>
+      <p>Crafting timeless living spaces across East Africa. Where Italian elegance meets African craftsmanship.</p>
+      <div class="socials">
+        <a href="#" class="social-link" title="Instagram">𝕀</a>
+        <a href="#" class="social-link" title="Facebook">𝔽</a>
+        <a href="https://wa.me/256743403918" class="social-link" title="WhatsApp">𝕎</a>
+        <a href="#" class="social-link" title="TikTok">𝕋</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#collections">Sofas</a></li>
+        <li><a href="#collections">Dining Sets</a></li>
+        <li><a href="#collections">Bedroom</a></li>
+        <li><a href="#collections">Office</a></li>
+        <li><a href="#collections">Outdoor</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+256743403918">+256 743 403 918</a></li>
+        <li><a href="https://wa.me/256743403918">WhatsApp Chat</a></li>
+        <li><a href="#">Kampala Showroom</a></li>
+        <li><a href="#">Custom Orders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ROCXS FURNITURE. All rights reserved.</p>
+    <p style="color:var(--gold);font-size:11px;letter-spacing:0.2em">DESIGNED FOR THOSE WHO DEMAND MORE</p>
+  </div>
+</footer>
+
+<!-- ── FLOATING WHATSAPP ──────────────────── -->
+<a href="https://wa.me/256743403918" class="whatsapp-float" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <div class="whatsapp-tooltip">Chat with us</div>
+  💬
+</a>
+
+<script>
+/* ── LOADER ─────────────────────────── */
+window.addEventListener('load', () => {
+  const letters = document.querySelectorAll('#loaderLetters span');
+  const sub     = document.getElementById('loaderSub');
+  const bar     = document.getElementById('loaderBar');
+  const loader  = document.getElementById('loader');
+
+  letters.forEach((l, i) => {
+    setTimeout(() => {
+      l.style.opacity = '1';
+      l.style.transform = 'translateY(0)';
+    }, 120 * i);
+  });
+
+  setTimeout(() => {
+    sub.classList.add('visible');
+    bar.classList.add('go');
+  }, 200);
+
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    document.getElementById('hero').classList.add('animated');
+  }, 2000);
+});
+
+/* ── NAV SCROLL ──────────────────────── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+
+/* ── HAMBURGER ───────────────────────── */
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileNav    = document.getElementById('mobileNav');
+const mobLinks     = document.querySelectorAll('.mob-link');
+let menuOpen = false;
+hamburgerBtn.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileNav.classList.toggle('open', menuOpen);
+  const spans = hamburgerBtn.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(6px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-6px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+mobLinks.forEach(l => l.addEventListener('click', () => {
+  menuOpen = false;
+  mobileNav.classList.remove('open');
+  hamburgerBtn.querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity=''; });
+}));
+
+/* ── THEME TOGGLE ────────────────────── */
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '☀' : '☾';
+});
+
+/* ── REVEAL ON SCROLL ────────────────── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── TESTIMONIALS SLIDER ─────────────── */
+const track = document.getElementById('testimonialsTrack');
+const dots  = document.querySelectorAll('.t-dot');
+let current = 0;
+const total = dots.length;
+
+function goToSlide(n) {
+  current = (n + total) % total;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === current));
+}
+document.getElementById('tPrev').addEventListener('click', () => goToSlide(current - 1));
+document.getElementById('tNext').addEventListener('click', () => goToSlide(current + 1));
+dots.forEach((d, i) => d.addEventListener('click', () => goToSlide(i)));
+
+// auto-advance
+let autoT = setInterval(() => goToSlide(current + 1), 5500);
+track.parentElement.addEventListener('mouseenter', () => clearInterval(autoT));
+track.parentElement.addEventListener('mouseleave', () => { autoT = setInterval(() => goToSlide(current + 1), 5500); });
+
+/* ── FILTER TABS ─────────────────────── */
+const filterTabs = document.querySelectorAll('.filter-tab');
+const productCards = document.querySelectorAll('.product-card');
+filterTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    filterTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const f = tab.dataset.filter;
+    productCards.forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* ── WHATSAPP FORM ───────────────────── */
+function sendWhatsApp() {
+  const name  = document.querySelector('.contact-form input[type="text"]').value;
+  const phone = document.querySelector('.contact-form input[type="tel"]').value;
+  const item  = document.querySelectorAll('.contact-form input')[2].value;
+  const msg   = document.querySelector('.contact-form textarea').value;
+  const text  = `Hello ROCXS FURNITURE!%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AInterested In: ${encodeURIComponent(item)}%0AMessage: ${encodeURIComponent(msg)}`;
+  window.open(`https://wa.me/256743403918?text=${text}`, '_blank');
+}
+
+/* ── MAGNETIC BUTTONS ────────────────── */
+document.querySelectorAll('.btn-primary,.btn-outline').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top  - r.height / 2;
+    btn.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px) translateY(-2px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+/* ── CARD TILT ───────────────────────── */
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `translateY(-8px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
